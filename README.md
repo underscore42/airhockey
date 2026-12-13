@@ -39,7 +39,7 @@ After a goal, the side that conceded serves.
 ## Screenshots
 
 ![Title](screenshots/airhockey-0002.png)
-![Resurfacer](screenshots/airhockey-0004.png)
+![Resurfacer](screenshots/airhockey-0003.png)
 ![Rally](screenshots/airhockey-0001.png)
 
 ## Building
