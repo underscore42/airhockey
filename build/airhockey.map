@@ -1,0 +1,248 @@
+(C)Copyright TOSHIBA CORPORATION 1993-2009  All rights reserved
+
+Mon Dec 14 10:27:57 2026
+
+Toshiba Unified Linker (32) V2.0p     [Page     1]     Z:\home\gandalf\kitsilano\ngp
+Runtime option : Z:\home\gandalf\kitsilano\ngpc\devkit\ngpcbins\ngpcbins\T900\BIN\tulink.exe -la -o Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\airhockey.abs Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\lcf\airhockey.lcf Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\lib\system.lib Z:\home\gandalf\kitsilano\ngpc\devkit\ngpcbins\ngpcbins\T900\LIB\c900ml.lib Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_main.rel Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_art.rel Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_font.rel Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_hockey.rel Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_sound.rel Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\common_library.rel 
+
+  Command file : Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\lcf\airhockey.lcf
+    memory
+    {
+    	io(RW)	: org=0x000000, len=0x000100
+    	ram(RW)	: org=0x004000, len=0x002C00
+    	rom(RX)	: org=0x200000, len=0x200000
+    }
+    
+    sections
+    {
+    	far_area	org=0x004000								: {*(f_area)}
+    	far_startup	org=0x200000								: {*(f_header)}
+    	far_const	org=org(far_startup)+sizeof(far_startup)		: {*(f_const)}
+    	far_code	org=org(far_const)+sizeof(far_const)	: {*(f_code)}
+    	far_data	org=org(far_code)+sizeof(far_code)
+    				addr=org(far_area)+sizeof(far_area)			: {*(f_data)}
+    	__DataRAM = addr(far_data);
+    }
+
+  Input files (modules)
+    Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_main.rel (main_c)
+    Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_art.rel (art_c)
+    Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_font.rel (font_c)
+    Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_hockey.rel (hockey_c)
+    Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_sound.rel (sound_c)
+    Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\common_library.rel (library_c)
+    Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\lib\system.lib (int_lv wave )
+    Z:\home\gandalf\kitsilano\ngpc\devkit\ngpcbins\ngpcbins\T900\LIB\c900ml.lib (ldivl )
+
+  Link map
+    Memory     Out-sec    Attri   Base       Length     In-sec(In-file)        Information
+    ---------- ---------- ------- ---------- ---------- ---------------------- ---------------
+    io                                     0        100                        *** Gap ***
+    ram        far_area   DATA          4000         29 f_area  (Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_main.rel)
+                                                                               NORMAL
+    ram        far_area   DATA          4029          1                        *** Gap ***
+    ram        far_area   DATA          402A         35 f_area  (Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_hockey.rel)
+                                                                               NORMAL
+    ram        far_area   DATA          405F          1                        *** Gap ***
+    ram        far_area   DATA          4060          9 f_area  (Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\common_library.rel)
+                                                                               NORMAL
+    ram                                 4069       2B97                        *** Gap ***
+    rom        far_const  ROMDATA     200000         A8 f_const (Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_main.rel)
+                                                                               NORMAL
+    rom        far_const  ROMDATA     2000A8        230 f_const (Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_art.rel)
+                                                                               NORMAL
+    rom        far_const  ROMDATA     2002D8        270 f_const (Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_font.rel)
+                                                                               NORMAL
+    rom        far_const  ROMDATA     200548         10 f_const (Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_hockey.rel)
+                                                                               NORMAL
+    rom        far_const  ROMDATA     200558         64 f_const (Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_sound.rel)
+                                                                               NORMAL
+    rom        far_const  ROMDATA     2005BC       15AC f_const (Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\common_library.rel)
+                                                                               NORMAL
+    rom        far_code   CODE        201B68        C11 f_code  (Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_main.rel)
+                                                                               NORMAL
+    rom        far_code   CODE        202779         3E f_code  (Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_font.rel)
+                                                                               NORMAL
+    rom        far_code   CODE        2027B7       1015 f_code  (Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_hockey.rel)
+                                                                               NORMAL
+    rom        far_code   CODE        2037CC         14 f_code  (Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\src_sound.rel)
+                                                                               NORMAL
+    rom        far_code   CODE        2037E0       10D5 f_code  (Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\common_library.rel)
+                                                                               NORMAL
+    rom        far_code   CODE        2048B5         D1 f_code  (Z:\home\gandalf\kitsilano\ngpc\devkit\ngpcbins\ngpcbins\T900\LIB\c900ml.lib)
+                                                                               NORMAL
+    rom        SYSLIB     CODE        204986        120 SYSLIB  (Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\lib\system.lib)
+                                                                               NORMAL
+    rom        SYSLIB     CODE        204AA6         9C SYSLIB  (Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\lib\system.lib)
+                                                                               NORMAL
+    rom                               204B42     1FB4BE                        *** Gap ***
+
+  Symbol table for Z:\home\gandalf\kitsilano\ngpc\devkit\airhockey\build\airhockey.abs
+      Symbol       Address  In-sec   Cross-reference
+      ------------ -------- -------- --------------------------------------
+    Input module : main_c
+      _CartID        200020 f_const  
+      _CartTitle     200024 f_const  
+      _Licensed      200000 f_const  
+      _Reserved      200030 f_const  
+      _System        200022 f_const  
+      _main          2026E7 f_code   
+      _pad_cur         4010 f_area   
+      _pad_press       4014 f_area   
+      _pad_prev        4012 f_area   
+      _ptr           20001C f_const  
+    Input module : art_c
+      _art_tiles     2000A8 f_const  main_c   
+    Input module : font_c
+      _font_idx      202779 f_code   main_c   
+      _font_tiles    2002D8 f_const  main_c   
+    Input module : hockey_c
+      _ai_pad        2036CE f_code   main_c   
+      _guard_hits      4054 f_area   main_c   
+      _hk_init       20347F f_code   main_c   
+      _hk_serve      2034D7 f_code   main_c   
+      _hk_set_cpu_acc
+                     203547 f_code   main_c   
+      _hk_step       203550 f_code   main_c   
+      _mal             4032 f_area   main_c   
+      _puck_vx         402E f_area   
+      _puck_vy         4030 f_area   
+      _puck_x          402A f_area   main_c   
+      _puck_y          402C f_area   main_c   
+      _sfx_req         4052 f_area   main_c   
+    Input module : sound_c
+      _sound_init    2037CC f_code   main_c   
+    Input module : library_c
+      _BitmapMask    201B08 f_const  
+      _BitmapNewMask
+                     201B18 f_const  
+      _BlockCopy     203E6F f_code   
+      _ClearBitmap_2
+                     2044E4 f_code   
+      _ClearScreen   203925 f_code   
+      _CopyBitmap    204282 f_code   
+      _Cos           203FD2 f_code   
+      _CpuSpeed      203A95 f_code   
+      _CreateBitmap
+                     20410B f_code   
+      _CreateBitmap_2
+                     204507 f_code   
+      _DayNames      201AC2 f_const  
+      _DrawBitmap    2042F7 f_code   
+      _DrawLine      20436E f_code   
+      _DrawLineHorizontal
+                     2044AB f_code   
+      _DrawLineVertical
+                     204472 f_code   
+      _DummyFunction
+                     2037E0 f_code   
+      _FillScreen    204737 f_code   
+      _Flash         204827 f_code   
+      _GetRandom     203F67 f_code   
+      _GetSavedData
+                     204854 f_code   
+      _GetTile       203A21 f_code   
+      _GetTime       203FE5 f_code   
+      _InitNGPC      20381D f_code   main_c   
+      _InitialiseQRandom
+                     203FA4 f_code   
+      _InstallSoundDriver
+                     203E8F f_code   sound_c  
+      _InstallSounds
+                     203EB3 f_code   sound_c  
+      _InstallTileSet
+                     203DA7 f_code   
+      _InstallTileSetAt
+                     203D74 f_code   main_c   
+      _Multiply32bit
+                     203F4B f_code   hockey_c 
+      _NeoTracker_Driver
+                     200B0C f_const  
+      _NeoTracker_InstallDriver
+                     20405A f_code   
+      _NeoTracker_PlayMusic
+                     2040E4 f_code   
+      _NeoTracker_PlaySFX
+                     2040F4 f_code   
+      _NeoTracker_SendGroup
+                     204090 f_code   
+      _NeoTracker_StopAll
+                     204104 f_code   
+      _OffsetValues
+                     201B58 f_const  
+      _PlaySound     203F28 f_code   main_c   
+      _PrintDecimal
+                     203B23 f_code   
+      _PrintHex      203C01 f_code   
+      _PrintHex2     203C84 f_code   
+      _PrintNumber   203B7A f_code   
+      _PrintString   203D1B f_code   
+      _PutBitmapTile
+                     204242 f_code   
+      _PutTile       2039D6 f_code   main_c   
+      _QRandom       203FAB f_code   
+      _QuickRandomNumbers
+                     2015C2 f_const  
+      _QuickSetPixel
+                     2041E3 f_code   
+      _RAND_RandomData
+                       4064 f_area   
+      _RandomNumberCounter
+                       4068 f_area   
+      _ResumeOff     203906 f_code   
+      _SFXDriver_Z80
+                     2005BC f_const  
+      _SFXInstalled
+                       4062 f_area   
+      _SeedRandom    203F36 f_code   
+      _SetAlarm      204027 f_code   
+      _SetBackgroundColour
+                     203DB7 f_code   main_c   
+      _SetColors     203959 f_code   main_c   
+      _SetMoreColors
+                     2046A1 f_code   
+      _SetPalette    2039BA f_code   
+      _SetPixel      204166 f_code   
+      _SetPixel_2    2045AF f_code   
+      _SetScreen     2047D7 f_code   
+      _SetSprite     203DCC f_code   main_c   
+      _SetSpritePosition
+                     203E50 f_code   
+      _SetWake       204001 f_code   
+      _SetWindowColor
+                     203DC4 f_code   
+      _ShiftScroll   2047F4 f_code   
+      _Sin           203FC2 f_code   
+      _SineTable256
+                     2019C2 f_const  
+      _Sleep         203AF8 f_code   
+      _SpriteControl
+                     203E1C f_code   
+      _StopAllSound
+                     203F30 f_code   
+      _SwapPlanes    20481D f_code   main_c   
+      _SysPlayWave   20404D f_code   
+      _SysSetSystemFont
+                     20390C f_code   
+      _SysShutdown   2038F0 f_code   
+      _TileScreen    204776 f_code   
+      _UnsetSprite   203E3E f_code   main_c   
+      _VBCounter       4060 f_area   
+      _VBInterrupt   2037E1 f_code   
+      _WaitVblank    203AE6 f_code   
+      _WaitVsync     203ACF f_code   main_c   
+      _WaitVsyncHARD
+                     203AB2 f_code   
+    Input module : ldivl
+      C9H_divls      204901 f_code   
+      C9H_divlu      20490C f_code   hockey_c 
+      C9H_remls      2048FC f_code   
+      C9H_remlu      204906 f_code   
+      SDivMod        2048B5 f_code   
+      udiv32         20490C f_code   
+    Input module : wave
+      WAVE_OUT       204986 SYSLIB   library_c 
+    Input module : int_lv
+      INT_LV_SET     204AA6 SYSLIB   wave     
+
+Linker end,No error
