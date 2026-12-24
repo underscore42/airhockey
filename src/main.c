@@ -191,11 +191,11 @@ static void banner(const char *s, u8 y) {
     n = 0;
     p = s;
     while (*p && n < N_TEXT_SPR) { n++; p++; }
-    x = (u8)(80 - (n << 2));
+    x = (u8)(80 - ((u16)n << 2));
     for (i = 0; i < N_TEXT_SPR; i++) {
         if (i < n && s[i] != ' ') {
             SetSprite((u8)(SPR_TEXT + i), (u16)(FONT_BG + font_idx(s[i])), 0,
-                      (u8)(x + (i << 3)), y, SPAL_TEXT);
+                      (u8)(x + ((u16)i << 3)), y, SPAL_TEXT);
         } else {
             UnsetSprite((u8)(SPR_TEXT + i));
         }
@@ -237,7 +237,7 @@ static void draw_zamb(void) {
     base = T_ZAMR0;
     if (zamb_lane & 1) base = T_ZAML0;
     x = (u8)zamb_x;
-    y = (u8)(8 + (zamb_lane << 4));
+    y = (u8)(8 + ((u16)zamb_lane << 4));
     SetSprite(SPR_YOU,           base,           0, x,           y,           SPAL_PUCK);
     SetSprite((u8)(SPR_YOU + 1), (u16)(base + 1), 0, (u8)(x + 8), y,           SPAL_PUCK);
     SetSprite((u8)(SPR_YOU + 2), (u16)(base + 2), 0, x,           (u8)(y + 8), SPAL_PUCK);
@@ -251,7 +251,7 @@ static void zamb_clean(void) {
     if (zamb_lane & 1) c = (s16)((zamb_x + 16) >> 3);   /* heading left  */
     else               c = (s16)((zamb_x >> 3) - 1);    /* heading right */
     if (c < 2 || c > 17) return;
-    row = (u8)(1 + (zamb_lane << 1));
+    row = (u8)(1 + ((u16)zamb_lane << 1));
     put_rink((u8)c, row, 0);
     if (row + 1 < 18) put_rink((u8)c, (u8)(row + 1), 0);
 }
@@ -329,7 +329,7 @@ static void upd_play(void) {
         UnsetSprite(SPR_PUCK);
         PlaySound(SFX_GOAL);
         /* CPU gets a little quicker for each goal you score */
-        hk_set_cpu_acc((u8)(CPU_ACC0 + (score_p << 2) + (score_p << 1)));
+        hk_set_cpu_acc((u8)(CPU_ACC0 + ((u16)score_p << 2) + ((u16)score_p << 1)));
         g_state = ST_GOAL;
         st_timer = 0;
     }
@@ -391,6 +391,7 @@ static void install_gfx(void) {
 
 void main(void) {
     InitNGPC();
+    CpuSpeed(0);                 /* full 6.144 MHz: don't trust the gear the BIOS left */
     install_gfx();
     draw_rink(0);
     clear_text();
